@@ -10,6 +10,8 @@ declare const __MODEL_CACHE__: Record<string, string>;
 export type Asset = {
   id: string;
   name: string;
+  location?: string;
+  building_type?: string;
   description: string;
   coordinates: [number, number];
   model_uri: string;
@@ -65,7 +67,12 @@ export async function loadCatalog(signal: AbortSignal) {
           }
         }
       }
-      return { ...asset, gallery } as Asset;
+      return {
+        ...asset,
+        location: typeof asset.location === "string" ? asset.location.trim() : undefined,
+        building_type: typeof asset.building_type === "string" ? asset.building_type.trim() : undefined,
+        gallery,
+      } as Asset;
     }),
   );
   const assets = results.flatMap((result) =>

@@ -50,7 +50,7 @@ function Detail({
   setExpanded: (value: boolean) => void;
   onView: () => void;
 }) {
-  const isDong = asset.id === "dong_drum_tower";
+  const { location, building_type } = asset;
   return (
     <article className="detail-card">
       <div className="panel-heading">
@@ -61,13 +61,15 @@ function Detail({
       </div>
       <div className="detail-body">
         <h3>{asset.name}</h3>
-        {isDong && (
+        {(location || building_type) && (
           <div className="metadata">
-            <span>
-              <MapPin size={14} /> 贵州 · 凯里
-            </span>
-            <i />
-            <span>侗族木构</span>
+            {location && (
+              <span>
+                <MapPin size={14} /> {location}
+              </span>
+            )}
+            {location && building_type && <i />}
+            {building_type && <span>{building_type}</span>}
           </div>
         )}
         <button
