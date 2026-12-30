@@ -17,6 +17,7 @@ import {
 import { AtlasMap } from "./AtlasMap";
 import { branch, loadCatalog, type Asset } from "./catalog";
 import Viewer from "./Viewer";
+import PhotoGallery from "./PhotoGallery";
 import towerPoster from "./dong-drum-tower.webp";
 import landscape from "./atlas-dusk.jpg";
 import "./style.css";
@@ -83,6 +84,9 @@ function Detail({
           </span>
           <Study asset={asset} />
         </button>
+        {asset.gallery.length > 0 && (
+          <PhotoGallery photos={asset.gallery} name={asset.name} />
+        )}
         <div className="description">
           <h4>建筑简介</h4>
           <p className={expanded ? "" : "clamped"}>{asset.description}</p>
@@ -189,7 +193,6 @@ function App() {
           >
             <img src={import.meta.env.BASE_URL + "roof.svg"} alt="" />
             <b>拾檐</b>
-            <span>古建筑数字图鉴</span>
           </a>
           <nav aria-label="主导航">
             <button
@@ -232,12 +235,12 @@ function App() {
           />
           <div className="hero-content">
             <div className="hero-caption">
-              <Compass size={16} /> SYAN ARCHITECTURE ATLAS
+              <Compass size={16} /> ARCHITECTURAL HERITAGE
             </div>
-            <h1>{page === "map" ? "古建数字图鉴" : "古建筑名录"}</h1>
+            <h1>{page === "map" ? "古建筑数字遗产图鉴" : "古建筑名录"}</h1>
             <p>
               {page === "map"
-                ? "点选地图，近看每一层屋檐。"
+                ? "沿地图寻访古建筑，细看屋檐下的木构与纹饰。"
                 : "浏览已收录的建筑，打开档案与三维模型。"}
             </p>
             <div className="hero-actions">

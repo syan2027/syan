@@ -1,5 +1,5 @@
 const cacheName = "syan-glb-v1:" + self.registration.scope;
-const day = 24 * 60 * 60 * 1000;
+const modelLifetimeMs = 365 * 24 * 60 * 60 * 1000;
 
 self.addEventListener("install", (event) =>
   event.waitUntil(self.skipWaiting()),
@@ -22,11 +22,9 @@ self.addEventListener("fetch", (event) => {
 
 function isFresh(response) {
   const storedAt = Number(response.headers.get("x-syan-stored-at"));
-  const maxAge = /(?:^|,)\s*max-age=(\d+)/i.exec(
-    response.headers.get("cache-control") || "",
-  );
-  const lifetime = maxAge ? Math.min(Number(maxAge[1]) * 1000, day) : day;
-  return Date.now() - storedAt < lifetime;
+  // Pages serves bundled models with its own shorter HTTP cache lifetime.
+  // Keep validated GLBs in the application cache for a year from storage.
+  return Date.now() - storedAt < modelLifetimeMs;
 }
 
 async function storeModel(cache, request, response) {

@@ -13,9 +13,11 @@ export type Asset = {
   description: string;
   coordinates: [number, number];
   model_uri: string;
+  gallery: string[];
 };
 
 export const branch = import.meta.env.VITE_ASSET_BRANCH || "master";
+const ossBase = import.meta.env.VITE_OSS_BASE || defaultOss;
 const root =
   import.meta.env.DEV && !import.meta.env.VITE_ASSET_BRANCH
     ? "/__catalog/"
@@ -52,7 +54,18 @@ export async function loadCatalog(signal: AbortSignal) {
         throw new Error("资产字段有误");
       }
       modelKey(asset.model_uri);
-      return asset as Asset;
+      const gallery: string[] = [];
+      if (Array.isArray(asset.gallery)) {
+        for (const uri of asset.gallery) {
+          try {
+            const key = relativePath(uri);
+            gallery.push(new URL(key, ossBase.replace(/\/?$/, "/")).href);
+          } catch {
+            // An invalid photo should not hide the building or its other photos.
+          }
+        }
+      }
+      return { ...asset, gallery } as Asset;
     }),
   );
   const assets = results.flatMap((result) =>
@@ -64,10 +77,7 @@ export async function loadCatalog(signal: AbortSignal) {
 
 export function modelSource(asset: Asset) {
   if (import.meta.env.DEV) return "/__models/" + modelKey(asset.model_uri);
-  const url = ossUrl(
-    import.meta.env.VITE_OSS_BASE || defaultOss,
-    asset.model_uri,
-  );
+  const url = ossUrl(ossBase, asset.model_uri);
   const cached = __MODEL_CACHE__[url];
   return cached ? new URL(cached, document.baseURI).href : url;
 }
