@@ -13,6 +13,10 @@ npm run dev
 
 默认开发模式读取工作区同级的 `../syan_model/asset_list.json` 和清单指定的资料文件。需要直接联调 GitHub 分支时执行 `VITE_ASSET_BRANCH=dev npm run dev`。浏览器按清单顺序展示建筑，坐标格式为 `[经度, 纬度]`，直接作为高德坐标使用。
 
+## GitHub Pages
+
+只有推送到前端仓库 `syan2027/syan` 的 `master` 分支才会触发 GitHub Pages 自动部署。开发分支的改动合并到 `master` 后随该次推送发布。线上资产默认读取 `syan2027/syan_model` 的 `master` 分支。[访问拾檐](https://syan2027.github.io/syan/) · [查看部署记录](https://github.com/syan2027/syan/actions/workflows/pages.yml)
+
 ## 静态构建
 
 ```sh
