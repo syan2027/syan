@@ -2,7 +2,6 @@ import { createElement, useEffect, useRef, useState } from "react";
 import { Box, Minus, Plus, RotateCcw, X } from "lucide-react";
 import type { ModelViewerElement } from "@google/model-viewer";
 import { modelSource, type Asset } from "./catalog";
-import { prepareModelCache } from "./modelCache";
 
 export default function Viewer({
   asset,
@@ -45,7 +44,7 @@ export default function Viewer({
     el.addEventListener("load", onLoad);
     el.addEventListener("error", onError);
     el.addEventListener("progress", onProgress);
-    Promise.all([import("@google/model-viewer"), prepareModelCache()])
+    import("@google/model-viewer")
       .then(() => {
         if (active) el.src = modelSource(asset);
       })
