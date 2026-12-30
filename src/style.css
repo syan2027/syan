@@ -524,6 +524,40 @@ main {
   border-right: 1px solid #89785d;
   border-bottom: 1px solid #89785d;
 }
+.map-pin.is-selected .pin-label,
+.map-pin.is-selected:after {
+  background: var(--accent);
+  color: #251c12;
+  border-color: #ffdaa8;
+}
+.map-pin.is-selected .pin-shape {
+  border-color: #fff0cf;
+  box-shadow: 0 0 0 3px #ba7c38, 0 3px 12px #0007;
+}
+.map-pin.is-cluster {
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid #ddbd92;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px #0005;
+  font: 700 16px var(--mono);
+}
+.map-pin.is-cluster > *,
+.map-pin.is-cluster:after {
+  display: none;
+}
+.map-pin.is-cluster:before {
+  content: attr(data-count);
+}
+.map-pin.is-cluster.is-selected {
+  background: var(--accent);
+  color: #251c12;
+  border-color: #fff0cf;
+}
 .detail-wrap {
   min-width: 0;
   scroll-margin: 12px;

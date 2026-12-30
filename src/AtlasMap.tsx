@@ -13,24 +13,8 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { addMapPins } from "./mapPins";
 import { coordinateLabel, type Asset } from "./catalog";
-
-function makePin(asset: Asset) {
-  const button = document.createElement("button");
-  button.className = "map-pin";
-  button.setAttribute("aria-label", "查看" + asset.name + "档案");
-  const icon = document.createElement("span");
-  icon.className = "pin-shape";
-  const roof = document.createElement("img");
-  roof.src = import.meta.env.BASE_URL + "roof.svg";
-  roof.alt = "";
-  icon.append(roof);
-  const label = document.createElement("span");
-  label.className = "pin-label";
-  label.textContent = asset.name;
-  button.append(icon, label);
-  return button;
-}
 
 export function AtlasMap({
   assets,
@@ -43,6 +27,10 @@ export function AtlasMap({
 }) {
   const host = useRef<HTMLDivElement>(null);
   const apiMap = useRef<AMap.Map | null>(null);
+  const pinLayer = useRef<ReturnType<typeof addMapPins> | null>(null);
+  const selectedId = useRef(selected?.id);
+  const search = useRef<HTMLInputElement>(null);
+  const [groupMembers, setGroupMembers] = useState<Asset[]>();
   const onPick = useRef(onSelect);
   onPick.current = onSelect;
   const [ready, setReady] = useState(false);
@@ -78,23 +66,17 @@ export function AtlasMap({
           showIndoorMap: false,
         });
         apiMap.current = map;
-        const pins = assets.map((asset) => {
-          const button = makePin(asset);
-          const marker = new api.Marker({
-            position: asset.coordinates,
-            content: button,
-            anchor: "bottom-center",
-            title: asset.name,
-            bubble: false,
-          });
-          button.addEventListener("click", (e) => {
-            e.stopPropagation();
-            onPick.current(asset);
-          });
-          return marker;
-        });
-        if (pins.length) map.add(pins);
-        if (pins.length > 1) map.setFitView(pins, true, [90, 60, 80, 60], 15);
+        pinLayer.current = addMapPins(
+          map, assets,
+          (asset) => onPick.current(asset),
+          (members) => {
+            setGroupMembers(members);
+            setQuery("");
+            setSearchOpen(true);
+            search.current?.focus();
+          },
+        );
+        pinLayer.current.updateSelection(selectedId.current);
         map.on("complete", () => {
           if (disposed) return;
           window.clearTimeout(timeout);
@@ -108,6 +90,8 @@ export function AtlasMap({
     return () => {
       disposed = true;
       window.clearTimeout(timeout);
+      pinLayer.current?.dispose();
+      pinLayer.current = null;
       apiMap.current?.destroy();
       apiMap.current = null;
     };
@@ -123,11 +107,17 @@ export function AtlasMap({
     };
   }, [satellite, ready]);
 
-  const matches = assets.filter((asset) =>
+  useEffect(() => {
+    selectedId.current = selected?.id;
+    pinLayer.current?.updateSelection(selected?.id);
+  }, [selected?.id]);
+
+  const matches = (groupMembers ?? assets).filter((asset) =>
     (asset.name + asset.description).includes(query.trim()),
   );
   function pick(asset: Asset) {
     setSearchOpen(false);
+    setGroupMembers(undefined);
     setQuery("");
     apiMap.current?.setZoomAndCenter(16, asset.coordinates);
     onSelect(asset);
@@ -152,8 +142,10 @@ export function AtlasMap({
         <div
           className="search-box"
           onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget))
+            if (!e.currentTarget.contains(e.relatedTarget)) {
               setSearchOpen(false);
+              setGroupMembers(undefined);
+            }
           }}
           onKeyDown={(e) => {
             if (e.key === "Escape") setSearchOpen(false);
@@ -162,11 +154,13 @@ export function AtlasMap({
           <div className="search-field">
             <Search size={17} />
             <input
+              ref={search}
               aria-label="搜索建筑或地点"
               placeholder="搜索建筑或地点"
               value={query}
               onFocus={() => setSearchOpen(true)}
               onChange={(e) => {
+                setGroupMembers(undefined);
                 setQuery(e.target.value);
                 setSearchOpen(true);
               }}
