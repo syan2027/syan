@@ -32,7 +32,9 @@ npm run preview              # 预览最近一次构建
 
 默认源站为 `https://syan-model.oss-cn-beijing.aliyuncs.com/`。资产的 `model_uri` 和可选的 `gallery` 字符串数组均填写相对于 bucket 根目录的对象路径，例如 `dong_drum_tower_20261230.glb` 和 `dong_drum_tower_1.jpg`。建筑详情按数组顺序展示静态相册。点击照片可放大，左右滑动或按方向键可切换照片。旧版 `model_uri` 中的 `syan_model/` 前缀仍可解析。可用 `VITE_OSS_BASE` 指定其他访问前缀。
 
-照片按需从 OSS 加载。上传新的 `gallery` 照片或 GLB 模型时，在 `aliyun ossutil cp` 命令中加上 `--cache-control "public, max-age=31536000"`。浏览器可在 365 天内复用已缓存的 OSS 资源，过期后使用 ETag 向 OSS 校验。需要立即替换照片时，使用新文件名并同步更新 `gallery`。
+资产可用 `thumbnail_uri` 指定模型缩略图，值为相对于 OSS bucket 根目录的图片路径。建筑名录和模型入口共用这张图片，缺失或加载失败时显示通用图标。
+
+照片按需从 OSS 加载。上传缩略图、`gallery` 照片或 GLB 模型时，在 `aliyun ossutil cp` 命令中加上 `--cache-control "public, max-age=31536000"`。浏览器可在 365 天内复用已缓存的 OSS 资源，过期后使用 ETag 向 OSS 校验。需要立即替换照片时，使用新文件名并同步更新 `gallery`。
 
 生产站点在打开三维查看器时直接从 OSS 加载模型。OSS bucket 对站点来源 `https://syan2027.github.io` 开放跨域 GET 和 HEAD。本地开发由 Vite 同源转发模型请求。发布新模型时，上传 GLB 并更新数据分支中的资产配置，刷新页面即可加载。
 

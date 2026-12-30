@@ -589,7 +589,7 @@ main {
 .model-button:hover {
   border-color: #b08960;
 }
-.model-button .tower-poster {
+.model-button .model-thumbnail {
   position: absolute;
   right: 0;
   top: 0;
@@ -598,7 +598,7 @@ main {
   object-fit: contain;
   transition: transform 0.3s;
 }
-.model-button:hover .tower-poster {
+.model-button:hover .model-thumbnail {
   transform: translateY(-2px) scale(1.035);
 }
 .model-copy {
@@ -1009,7 +1009,7 @@ body:has(.photo-viewer[open]) {
   .model-button {
     height: 132px;
   }
-  .model-button .tower-poster {
+  .model-button .model-thumbnail {
     width: 40%;
   }
   .model-copy strong {

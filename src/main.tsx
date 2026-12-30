@@ -18,16 +18,18 @@ import { AtlasMap } from "./AtlasMap";
 import { branch, loadCatalog, type Asset } from "./catalog";
 import Viewer from "./Viewer";
 import PhotoGallery from "./PhotoGallery";
-import towerPoster from "./dong-drum-tower.webp";
 import landscape from "./atlas-dusk.jpg";
 import "./style.css";
 
-function Study({ asset }: { asset: Asset }) {
-  return asset.id === "dong_drum_tower" ? (
+function ModelThumbnail({ asset }: { asset: Asset }) {
+  const [failedUrl, setFailedUrl] = useState<string>();
+  const url = asset.thumbnail_uri;
+  return url && url !== failedUrl ? (
     <img
-      className="tower-poster"
-      src={towerPoster}
-      alt="下司镇侗族鼓楼三维模型预览"
+      className="model-thumbnail"
+      src={url}
+      alt={asset.name + "三维模型预览"}
+      onError={() => setFailedUrl(url)}
     />
   ) : (
     <Box
@@ -84,7 +86,7 @@ function Detail({
               进入浏览 <ArrowUpRight size={14} />
             </span>
           </span>
-          <Study asset={asset} />
+          <ModelThumbnail asset={asset} />
         </button>
         {asset.gallery.length > 0 && (
           <PhotoGallery photos={asset.gallery} name={asset.name} />
@@ -323,7 +325,7 @@ function App() {
                       onClick={() => selectAsset(asset)}
                     >
                       <div className="library-art">
-                        <Study asset={asset} />
+                        <ModelThumbnail asset={asset} />
                       </div>
                       <div className="library-copy">
                         <h2>{asset.name}</h2>

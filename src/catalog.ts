@@ -14,6 +14,7 @@ export type Asset = {
   description: string;
   coordinates: [number, number];
   model_uri: string;
+  thumbnail_uri?: string;
   gallery: string[];
 };
 
@@ -30,6 +31,15 @@ async function json(path: string, signal: AbortSignal) {
   });
   if (!resp.ok) throw new Error("数据请求失败（HTTP " + resp.status + "）");
   return resp.json();
+}
+
+function imageUrl(uri: string): string | undefined {
+  try {
+    return new URL(relativePath(uri), ossBase.replace(/\/?$/, "/")).href;
+  } catch {
+    // A missing or invalid image should not hide the building.
+    return undefined;
+  }
 }
 
 export async function loadCatalog(signal: AbortSignal) {
@@ -58,18 +68,15 @@ export async function loadCatalog(signal: AbortSignal) {
       const gallery: string[] = [];
       if (Array.isArray(asset.gallery)) {
         for (const uri of asset.gallery) {
-          try {
-            const key = relativePath(uri);
-            gallery.push(new URL(key, ossBase.replace(/\/?$/, "/")).href);
-          } catch {
-            // An invalid photo should not hide the building or its other photos.
-          }
+          const url = imageUrl(uri);
+          if (url) gallery.push(url);
         }
       }
       return {
         ...asset,
         location: typeof asset.location === "string" ? asset.location.trim() : undefined,
         building_type: typeof asset.building_type === "string" ? asset.building_type.trim() : undefined,
+        thumbnail_uri: asset.thumbnail_uri ? imageUrl(asset.thumbnail_uri) : undefined,
         gallery,
       } as Asset;
     }),
