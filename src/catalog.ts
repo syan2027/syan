@@ -6,7 +6,6 @@ import {
   repositoryRoot,
 } from "./paths.js";
 
-declare const __MODEL_CACHE__: Record<string, string>;
 export type Asset = {
   id: string;
   name: string;
@@ -84,9 +83,7 @@ export async function loadCatalog(signal: AbortSignal) {
 
 export function modelSource(asset: Asset) {
   if (import.meta.env.DEV) return "/__models/" + modelKey(asset.model_uri);
-  const url = ossUrl(ossBase, asset.model_uri);
-  const cached = __MODEL_CACHE__[url];
-  return cached ? new URL(cached, document.baseURI).href : url;
+  return ossUrl(ossBase, asset.model_uri);
 }
 
 export function coordinateLabel(asset: Asset) {

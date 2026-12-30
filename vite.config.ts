@@ -10,7 +10,6 @@ export default defineConfig(({ mode }) => {
   const dataDir = resolve(process.cwd(), "../syan_model");
   return {
     base: "./",
-    define: { __MODEL_CACHE__: "{}" },
     plugins: [
       react(),
       {

@@ -22,7 +22,6 @@ self.addEventListener("fetch", (event) => {
 
 function isFresh(response) {
   const storedAt = Number(response.headers.get("x-syan-stored-at"));
-  // Pages serves bundled models with its own shorter HTTP cache lifetime.
   // Keep validated GLBs in the application cache for a year from storage.
   return Date.now() - storedAt < modelLifetimeMs;
 }
