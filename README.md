@@ -15,7 +15,7 @@ npm run dev
 
 ## GitHub Pages
 
-只有推送到前端仓库 `syan2027/syan` 的 `master` 分支才会触发 GitHub Pages 自动部署。开发分支的改动合并到 `master` 后随该次推送发布。线上资产默认读取 `syan2027/syan_model` 的 `master` 分支。[访问拾檐](https://syan2027.github.io/syan/) · [查看部署记录](https://github.com/syan2027/syan/actions/workflows/pages.yml)
+前端发布约定为仅从 `syan2027/syan` 的 `master` 分支部署到 GitHub Pages。开发分支的改动应先合并并推送到 `master`，再发布上线。线上资产默认读取 `syan2027/syan_model` 的 `master` 分支。[访问拾檐](https://syan2027.github.io/syan/) · [查看部署记录](https://github.com/syan2027/syan/actions/workflows/pages.yml)
 
 ## 静态构建
 
