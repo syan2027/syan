@@ -45,8 +45,11 @@ export default function Viewer({
     el.addEventListener("error", onError);
     el.addEventListener("progress", onProgress);
     import("@google/model-viewer")
-      .then(() => {
-        if (active) el.src = modelSource(asset);
+      .then(({ ModelViewerElement }) => {
+        if (!active) return;
+        const mobile = window.matchMedia("(any-pointer: coarse)").matches;
+        if (mobile) ModelViewerElement.modelCacheSize = 0;
+        el.src = modelSource(asset, mobile);
       })
       .catch(() => {
         if (active) onError();

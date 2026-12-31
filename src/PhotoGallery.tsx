@@ -1,19 +1,26 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { defaultOss } from "./paths.js";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 type GalleryProps = { photos: string[]; name: string };
 
-function Photo({ src, alt }: { src: string; alt: string }) {
+function Photo({ src, alt, thumbnail = false }: { src: string; alt: string; thumbnail?: boolean }) {
+  const preview = thumbnail && src.startsWith(defaultOss)
+    ? src + "?x-oss-process=image/auto-orient,1/resize,l_480"
+    : src;
   const [failed, setFailed] = useState(false);
   return failed ? (
     <span className="photo-error">照片暂时无法加载</span>
   ) : (
     <img
-      src={src}
+      src={preview}
       alt={alt}
       loading="lazy"
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={({ currentTarget }) => {
+        if (currentTarget.src !== src) currentTarget.src = src;
+        else setFailed(true);
+      }}
     />
   );
 }
@@ -131,7 +138,7 @@ export default function PhotoGallery({ photos, name }: GalleryProps) {
             aria-haspopup="dialog"
             onClick={() => setOpened(i)}
           >
-            <Photo src={src} alt={name + "实景照片 " + (i + 1)} />
+            <Photo thumbnail src={src} alt={name + "实景照片 " + (i + 1)} />
           </button>
         ))}
       </div>

@@ -13,6 +13,7 @@ export type Asset = {
   description: string;
   coordinates: [number, number];
   model_uri: string;
+  mobile_model_uri?: string;
   thumbnail_uri?: string;
   gallery: string[];
 };
@@ -83,9 +84,18 @@ export async function loadCatalog(signal: AbortSignal) {
   return { assets, skipped: list.length - assets.length };
 }
 
-export function modelSource(asset: Asset) {
-  if (import.meta.env.DEV) return "/__models/" + modelKey(asset.model_uri);
-  return ossUrl(ossBase, asset.model_uri);
+export function modelSource(asset: Asset, mobile: boolean) {
+  let uri = asset.model_uri;
+  if (mobile && asset.mobile_model_uri) {
+    try {
+      modelKey(asset.mobile_model_uri);
+      uri = asset.mobile_model_uri;
+    } catch {
+      // An invalid optional variant should not hide the primary model.
+    }
+  }
+  if (import.meta.env.DEV) return "/__models/" + modelKey(uri);
+  return ossUrl(ossBase, uri);
 }
 
 export function coordinateLabel(asset: Asset) {
