@@ -918,10 +918,15 @@ body:has(.photo-viewer[open]) {
   font-size: 12px;
   margin-top: 12px;
 }
+html:has(.viewer-dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 .viewer-dialog {
   width: min(930px, 94vw);
   max-height: 92dvh;
   overflow: auto;
+  overscroll-behavior: contain;
   border: 1px solid #484940;
   padding: 0;
   border-radius: 18px;
@@ -930,6 +935,7 @@ body:has(.photo-viewer[open]) {
   box-shadow: 0 24px 100px #0007;
 }
 .viewer-dialog::backdrop {
+  touch-action: none;
   background: #050806bb;
   backdrop-filter: blur(5px);
 }
@@ -968,6 +974,7 @@ body:has(.photo-viewer[open]) {
 }
 .viewer-stage {
   position: relative;
+  touch-action: none;
   background: radial-gradient(ellipse at 50% 35%, #69685e, #323630);
   height: min(61dvh, 570px);
 }
