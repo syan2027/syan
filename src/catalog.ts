@@ -94,7 +94,10 @@ export function modelSource(asset: Asset, mobile: boolean) {
       // An invalid optional variant should not hide the primary model.
     }
   }
-  if (import.meta.env.DEV) return "/__models/" + modelKey(uri);
+  // The local Vite preview shares the dev server's origin and OSS proxy.
+  if (import.meta.env.DEV || window.location.origin === "http://127.0.0.1:5173") {
+    return "/__models/" + modelKey(uri);
+  }
   return ossUrl(ossBase, uri);
 }
 

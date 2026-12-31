@@ -49,9 +49,9 @@ npm run preview
 
 照片按需从 OSS 加载。上传缩略图、`gallery` 照片或 GLB 模型时，在 `aliyun ossutil cp` 命令中加上 `--cache-control "public, max-age=31536000"`。浏览器可在 365 天内复用已缓存的 OSS 资源，过期后使用 ETag 向 OSS 校验。需要立即替换照片时，使用新文件名并同步更新 `gallery`。
 
-生产站点在打开三维查看器时直接从 OSS 加载模型。OSS bucket 对站点来源 `https://syan2027.github.io` 开放跨域 GET 和 HEAD。本地开发由 Vite 同源转发模型请求。发布新模型时，先上传 GLB，再更新本仓库的资产配置并发布站点。
+生产站点在打开三维查看器时先读取 IndexedDB 中的模型副本，缺少当前版本时才从模型 URL 加载。OSS bucket 对站点来源 `https://syan2027.github.io` 开放跨域 GET 和 HEAD。本地开发和构建预览均由 Vite 同源转发模型请求。发布新模型时，先上传 GLB，再更新本仓库的资产配置并发布站点。
 
-模型使用浏览器原生 HTTP 缓存，有效期由 OSS 对象的 `Cache-Control` 响应头决定。替换模型时使用新文件名并同步更新 `model_uri`，浏览器即可加载新版本。
+成功下载的完整 GLB 会以 Blob 保存到本站 IndexedDB。同一浏览器再次打开相同版本时直接读取本地副本。桌面与移动版按各自的模型 URL 区分，新版本下载完成后替换同一建筑对应的旧版本。首次下载或站点数据被清理后，模型请求仍可命中浏览器 HTTP 缓存。存储空间不足时，本次下载仍可展示。发布新版本时请更换文件名，并更新对应的 `model_uri` 或 `mobile_model_uri`。
 
 ## 高德配置
 

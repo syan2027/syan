@@ -2,6 +2,7 @@ import { createElement, useEffect, useRef, useState } from "react";
 import { Box, Minus, Plus, RotateCcw, X } from "lucide-react";
 import type { ModelViewerElement } from "@google/model-viewer";
 import { modelSource, type Asset } from "./catalog";
+import { cachedModel } from "./model-cache";
 
 export default function Viewer({
   asset,
@@ -15,6 +16,7 @@ export default function Viewer({
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [downloadPercent, setDownloadPercent] = useState<number>();
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const el = dialog.current!;
@@ -23,10 +25,12 @@ export default function Viewer({
   }, []);
   useEffect(() => {
     const el = model.current!;
-    let active = true;
+    const controller = new AbortController();
+    let objectUrl: string | undefined;
     setLoaded(false);
     setError(false);
     setProgress(0);
+    setDownloadPercent(undefined);
     function onLoad() {
       setLoaded(true);
     }
@@ -45,17 +49,30 @@ export default function Viewer({
     el.addEventListener("error", onError);
     el.addEventListener("progress", onProgress);
     import("@google/model-viewer")
-      .then(({ ModelViewerElement }) => {
-        if (!active) return;
+      .then(async ({ ModelViewerElement }) => {
+        if (controller.signal.aborted) return;
         const mobile = window.matchMedia("(any-pointer: coarse)").matches;
-        if (mobile) ModelViewerElement.modelCacheSize = 0;
-        el.src = modelSource(asset, mobile);
+        const source = modelSource(asset, mobile);
+        const variant = source === modelSource(asset, false) ? "desktop" : "mobile";
+        const blob = await cachedModel(
+          asset.id + "/" + variant,
+          new URL(source, document.baseURI).href,
+          controller.signal,
+          setDownloadPercent,
+        );
+        if (controller.signal.aborted) return;
+        // Each opening uses a fresh object URL. Release its decoded scene on close.
+        ModelViewerElement.modelCacheSize = 0;
+        setDownloadPercent(undefined);
+        objectUrl = URL.createObjectURL(blob);
+        el.src = objectUrl;
       })
       .catch(() => {
-        if (active) onError();
+        if (!controller.signal.aborted) onError();
       });
     return () => {
-      active = false;
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
       el.removeEventListener("load", onLoad);
       el.removeEventListener("error", onError);
       el.removeEventListener("progress", onProgress);
@@ -106,8 +123,10 @@ export default function Viewer({
                   重新加载
                 </button>
               </>
+            ) : downloadPercent !== undefined ? (
+              "正在读取模型文件 · " + downloadPercent + "%"
             ) : (
-              "正在加载模型 · " + progress + "%"
+              progress ? "正在加载模型 · " + progress + "%" : "正在加载模型…"
             )}
           </div>
         )}
