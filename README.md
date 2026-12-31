@@ -11,22 +11,27 @@ npm ci
 npm run dev
 ```
 
-默认开发模式读取工作区同级的 `../syan_model/asset_list.json` 和清单指定的资料文件。需要直接联调 GitHub 分支时执行 `VITE_ASSET_BRANCH=dev npm run dev`。浏览器按清单顺序展示建筑，坐标格式为 `[经度, 纬度]`，直接作为高德坐标使用。
+## 资产配置
 
-## GitHub Pages
+资产清单和建筑档案随前端一起维护，开发和生产使用相同的目录结构。
 
-前端发布约定为仅从 `syan2027/syan` 的 `master` 分支部署到 GitHub Pages。开发分支的改动应先合并并推送到 `master`，再发布上线。线上资产默认读取 `syan2027/syan_model` 的 `master` 分支。[访问拾檐](https://syan2027.github.io/syan/) · [查看部署记录](https://github.com/syan2027/syan/actions/workflows/pages.yml)
+| 文件 | 用途 |
+| --- | --- |
+| `public/catalog/asset_list.json` | 按展示顺序列出资产的 `id` 和档案相对路径 `path` |
+| `public/catalog/assets/<id>.json` | 建筑名称、位置、类型、介绍、坐标和媒体文件引用 |
 
-## 静态构建
+新增建筑时，在 `assets/` 下创建档案，并将其加入清单，例如 `{"id":"dong_drum_tower","path":"assets/dong_drum_tower.json"}`。清单和档案的 ID 须一致。坐标按 `[经度, 纬度]` 填写，直接用于高德地图。调整资料或展示顺序后，随前端一同构建发布。
+
+## 构建与发布
 
 ```sh
-npm run check
-npm run build                 # 生产默认 master
-npm run build -- --branch=dev # 指定数据分支
-npm run preview              # 预览最近一次构建
+npm run build
+npm run preview
 ```
 
-构建入口为 `scripts/build.mjs`，分支按命令行 `--branch=`、环境变量 `VITE_ASSET_BRANCH`、脚本默认值 `master` 的顺序选择。将整个 `dist/` 放到静态托管即可。网页在运行时从 `syan2027/syan_model` 指定分支读取清单和每项 JSON，分支必须可公开读取。只要该分支发布了新数据，刷新页面即可更新档案。
+构建会执行 TypeScript 检查，并将 `public/catalog/` 复制到 `dist/catalog/`。部署整个 `dist/` 即可。网页从本站点的 `catalog/asset_list.json` 读取清单，再从同目录加载清单引用的档案。模型和图片通过档案中的 OSS 路径加载。
+
+推送到 `syan2027/syan` 的 `master` 分支后，GitHub Actions 会构建并部署 GitHub Pages。[访问拾檐](https://syan2027.github.io/syan/) · [查看部署记录](https://github.com/syan2027/syan/actions/workflows/pages.yml)
 
 ## OSS 模型和照片
 
@@ -36,7 +41,7 @@ npm run preview              # 预览最近一次构建
 
 照片按需从 OSS 加载。上传缩略图、`gallery` 照片或 GLB 模型时，在 `aliyun ossutil cp` 命令中加上 `--cache-control "public, max-age=31536000"`。浏览器可在 365 天内复用已缓存的 OSS 资源，过期后使用 ETag 向 OSS 校验。需要立即替换照片时，使用新文件名并同步更新 `gallery`。
 
-生产站点在打开三维查看器时直接从 OSS 加载模型。OSS bucket 对站点来源 `https://syan2027.github.io` 开放跨域 GET 和 HEAD。本地开发由 Vite 同源转发模型请求。发布新模型时，上传 GLB 并更新数据分支中的资产配置，刷新页面即可加载。
+生产站点在打开三维查看器时直接从 OSS 加载模型。OSS bucket 对站点来源 `https://syan2027.github.io` 开放跨域 GET 和 HEAD。本地开发由 Vite 同源转发模型请求。发布新模型时，先上传 GLB，再更新本仓库的资产配置并发布站点。
 
 模型使用浏览器原生 HTTP 缓存，有效期由 OSS 对象的 `Cache-Control` 响应头决定。替换模型时使用新文件名并同步更新 `model_uri`，浏览器即可加载新版本。
 

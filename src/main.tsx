@@ -15,7 +15,7 @@ import {
   Search,
 } from "lucide-react";
 import { AtlasMap } from "./AtlasMap";
-import { branch, loadCatalog, type Asset } from "./catalog";
+import { loadCatalog, type Asset } from "./catalog";
 import Viewer from "./Viewer";
 import PhotoGallery from "./PhotoGallery";
 import landscape from "./atlas-dusk.jpg";
@@ -169,9 +169,7 @@ function App() {
       </h3>
       {error && (
         <>
-          <p>
-            {error} · {branch}
-          </p>
+          <p>{error}</p>
           <button
             className="text-button"
             onClick={() => setLoadId((n) => n + 1)}
@@ -216,9 +214,7 @@ function App() {
           </nav>
           <a
             className="repo-link"
-            href={
-              "https://github.com/syan2027/syan_model/tree/" + encodeURI(branch)
-            }
+            href="https://github.com/syan2027/syan/tree/master/public/catalog"
             target="_blank"
             rel="noreferrer"
             aria-label="打开资产数据仓库"

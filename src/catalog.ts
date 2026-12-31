@@ -3,7 +3,6 @@ import {
   modelKey,
   ossUrl,
   relativePath,
-  repositoryRoot,
 } from "./paths.js";
 
 export type Asset = {
@@ -18,12 +17,8 @@ export type Asset = {
   gallery: string[];
 };
 
-export const branch = import.meta.env.VITE_ASSET_BRANCH || "master";
 const ossBase = import.meta.env.VITE_OSS_BASE || defaultOss;
-const root =
-  import.meta.env.DEV && !import.meta.env.VITE_ASSET_BRANCH
-    ? "/__catalog/"
-    : repositoryRoot(branch);
+const root = import.meta.env.BASE_URL + "catalog/";
 
 async function json(path: string, signal: AbortSignal) {
   const resp = await fetch(root + path, {

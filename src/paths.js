@@ -1,13 +1,5 @@
 export const defaultOss = "https://syan-model.oss-cn-beijing.aliyuncs.com/";
 
-export function repositoryRoot(branch) {
-  return (
-    "https://raw.githubusercontent.com/syan2027/syan_model/refs/heads/" +
-    branch.split("/").map(encodeURIComponent).join("/") +
-    "/"
-  );
-}
-
 export function relativePath(value) {
   if (
     typeof value !== "string" ||
