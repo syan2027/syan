@@ -10,4 +10,6 @@
 
 ## 验证与发布
 
+本地调试使用 `npm run dev` 和浏览器原生 HTTP 缓存。复测时复用相同站点地址和浏览器配置目录，保持 DevTools 的 `Disable cache` 未勾选。Playwright 直接访问开发服务，使用网络事件观察请求；`page.route` 和 `context.route` 会禁用 HTTP 缓存。验证模型缓存时，普通刷新后重新打开模型，并记录 GLB 的实际缓存来源。
+
 执行 `npm run build`，确认 `dist/catalog/asset_list.json` 中的条目均能定位到随包发布的档案。使用 `npm run preview` 检查建筑名录、地图、缩略图和模型入口。推送到 `master` 会部署 GitHub Pages，线上验证以同次发布的站点清单和档案为准。
