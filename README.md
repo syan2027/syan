@@ -35,6 +35,10 @@ npm run preview
 
 推送到 `syan2027/syan` 的 `master` 分支后，GitHub Actions 会构建并部署 GitHub Pages。[访问拾檐](https://syan2027.github.io/syan/) · [查看部署记录](https://github.com/syan2027/syan/actions/workflows/pages.yml)
 
+## 搜索引擎收录
+
+首页、[建筑名录](https://syan2027.github.io/syan/buildings/) 和每座建筑的独立档案均随构建生成。原始 HTML 含中文正文、规范网址和结构化数据。新增建筑后，其档案和[站点地图](https://syan2027.github.io/syan/sitemap.xml) 随下一次部署更新。Google Search Console 的网址前缀为 `https://syan2027.github.io/syan/`。
+
 ## OSS 模型和照片
 
 默认源站为 `https://syan-model.oss-cn-beijing.aliyuncs.com/`。资产的 `model_uri` 和可选的 `gallery` 字符串数组均填写相对于 bucket 根目录的对象路径，例如 `dong_drum_tower_20261230.glb` 和 `dong_drum_tower_1.jpg`。建筑详情按数组顺序展示静态相册。点击照片可放大，左右滑动或按方向键可切换照片。旧版 `model_uri` 中的 `syan_model/` 前缀仍可解析。可用 `VITE_OSS_BASE` 指定其他访问前缀。

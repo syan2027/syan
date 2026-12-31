@@ -13,6 +13,16 @@ export function relativePath(value) {
   return value.split("/").map(encodeURIComponent).join("/");
 }
 
+export function buildingPath(id) {
+  return "buildings/" + encodeURIComponent(id) + "/";
+}
+
+export function photoPreview(src, longEdge) {
+  return src.startsWith(defaultOss)
+    ? src + "?x-oss-process=image/auto-orient,1/resize,l_" + longEdge
+    : src;
+}
+
 export function modelKey(uri) {
   return relativePath(uri.replace(/^\/?syan_model\//, "").replace(/^\//, ""));
 }

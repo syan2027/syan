@@ -1,0 +1,21 @@
+.archive-page {
+  margin: 0;
+  background: #151613;
+  color: #f5f0e7;
+  color-scheme: dark;
+  font: 1rem/1.8 system-ui, sans-serif;
+}
+.archive-content {
+  box-sizing: border-box;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 3rem);
+}
+.archive-content h1 { font-size: clamp(1.8rem, 5vw, 2.75rem); line-height: 1.25; }
+.archive-content a { color: #e2ae71; text-underline-offset: .2em; }
+.archive-meta, .archive-list span { color: #bebeb1; }
+.archive-action { display: inline-block; margin: .25rem 0 1.5rem; }
+.archive-photo { display: block; max-width: 100%; max-height: 70vh; border-radius: .75rem; }
+.archive-list { list-style: none; padding: 0; }
+.archive-list li { display: grid; gap: .2rem; padding: 1rem 0; border-bottom: 1px solid #44463d; }
+.archive-list a { font-size: 1.15rem; }

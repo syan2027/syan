@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+import { catalogPages } from "./scripts/catalog-pages.tsx";
 import { defaultOss } from "./src/paths.js";
 
 const localServer = { port: 5173, strictPort: true };
@@ -11,6 +12,7 @@ export default defineConfig(({ mode }) => {
     base: "./",
     plugins: [
       react(),
+      catalogPages(oss.href),
       {
         name: "fixed-local-port",
         apply: "serve",

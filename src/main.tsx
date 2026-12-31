@@ -14,6 +14,7 @@ import {
   MapPin,
   Search,
 } from "lucide-react";
+import { buildingPath } from "./paths.js";
 import { AtlasMap } from "./AtlasMap";
 import { loadCatalog, type Asset } from "./catalog";
 import Viewer from "./Viewer";
@@ -62,7 +63,7 @@ function Detail({
         <h2>建筑档案</h2>
       </div>
       <div className="detail-body">
-        <h3>{asset.name}</h3>
+        <h3><a href={buildingPath(asset.id)}>{asset.name}</a></h3>
         {(location || building_type) && (
           <div className="metadata">
             {location && (
@@ -132,7 +133,13 @@ function App() {
         if (abort.signal.aborted) return;
         setAssets(result.assets);
         setSkipped(result.skipped);
-        setSelectedId(result.assets[0]?.id || "");
+        const requested = new URLSearchParams(window.location.search).get("asset");
+        const match = result.assets.find((asset) => asset.id === requested);
+        setSelectedId(match?.id || result.assets[0]?.id || "");
+        if (match) {
+          setExpanded(true);
+          requestAnimationFrame(() => detail.current?.scrollIntoView({ block: "start" }));
+        }
       })
       .catch((reason) => {
         if (!abort.signal.aborted)
@@ -204,13 +211,17 @@ function App() {
               <MapIcon size={16} />
               地图探索
             </button>
-            <button
+            <a
+              href="./buildings/"
               aria-current={page === "library" ? "page" : undefined}
-              onClick={() => setPage("library")}
+              onClick={(event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                setPage("library");
+              }}
             >
-              <LibraryBig size={16} />
-              建筑名录
-            </button>
+              <LibraryBig size={16} /> 建筑名录
+            </a>
           </nav>
           <a
             className="repo-link"

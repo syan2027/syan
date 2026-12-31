@@ -98,7 +98,7 @@ nav {
   background: #20221e;
   border-radius: 11px;
 }
-nav button,
+nav :is(button, a),
 .repo-link {
   display: inline-flex;
   align-items: center;
@@ -108,19 +108,19 @@ nav button,
   font-size: 13px;
   font-weight: 580;
 }
-nav button {
+nav :is(button, a) {
   padding: 8px 16px;
   border-radius: 8px;
   transition:
     background 0.16s,
     color 0.16s;
 }
-nav button[aria-current] {
+nav :is(button, a)[aria-current] {
   background: #393a32;
   color: #f5e3ca;
   box-shadow: 0 1px 4px #0003;
 }
-nav button:hover,
+nav :is(button, a):hover,
 .repo-link:hover {
   color: var(--accent);
 }
@@ -1083,7 +1083,7 @@ html:has(.viewer-dialog[open]) {
     gap: 1px;
     border-radius: 9px;
   }
-  nav button {
+  nav :is(button, a) {
     font-size: 12px;
     gap: 4px;
     padding: 7px 9px;

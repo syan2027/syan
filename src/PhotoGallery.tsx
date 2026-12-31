@@ -1,13 +1,11 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { defaultOss } from "./paths.js";
+import { photoPreview } from "./paths.js";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 type GalleryProps = { photos: string[]; name: string };
 
 function Photo({ src, alt, thumbnail = false }: { src: string; alt: string; thumbnail?: boolean }) {
-  const preview = thumbnail && src.startsWith(defaultOss)
-    ? src + "?x-oss-process=image/auto-orient,1/resize,l_480"
-    : src;
+  const preview = thumbnail ? photoPreview(src, 480) : src;
   const [failed, setFailed] = useState(false);
   return failed ? (
     <span className="photo-error">照片暂时无法加载</span>
