@@ -6,5 +6,9 @@
   {
     "id": "feiyunya_yuetan_gate",
     "path": "assets/feiyunya_yuetan_gate.json"
+  },
+  {
+    "id": "tianning_pagoda",
+    "path": "assets/tianning_pagoda.json"
   }
 ]

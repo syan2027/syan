@@ -1,0 +1,23 @@
+{
+  "id": "tianning_pagoda",
+  "name": "天宁寺塔",
+  "location": "北京 · 西城",
+  "building_type": "密檐式砖塔",
+  "description": "天宁寺塔位于北京西城区广安门北滨河路西侧，建于辽代晚期，是一座八角十三层密檐式实心砖塔。方形台基上砌有须弥座，束腰饰坐佛、狮首和缠枝莲纹，三层仰莲托起塔身。塔身四个正面各饰一道砖雕券门，门旁立金刚力士像。其余四面饰直棂窗，窗侧雕菩萨像。十三层塔檐下以砖砌出仿木斗拱，出檐逐层收窄，勾勒出舒缓的塔身轮廓。塔顶以仰莲承托宝珠。天宁寺塔是研究辽代佛塔形制与砖雕工艺的重要实例，1988年被列为全国重点文物保护单位。",
+  "coordinates": [116.346003, 39.895086],
+  "models": {
+    "lite": "tianning_pagoda_lite_20270102.glb",
+    "raw": "tianning_pagoda_20270102.glb"
+  },
+  "thumbnail_uri": "tianning_pagoda_thumbnail_20270102.webp",
+  "gallery": [
+    "tianning_pagoda_1.jpg",
+    "tianning_pagoda_2.jpg",
+    "tianning_pagoda_3.jpg",
+    "tianning_pagoda_4.jpg",
+    "tianning_pagoda_5.jpg",
+    "tianning_pagoda_6.jpg",
+    "tianning_pagoda_7.jpg",
+    "tianning_pagoda_8.jpg"
+  ]
+}
