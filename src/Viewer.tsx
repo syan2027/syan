@@ -51,11 +51,9 @@ export default function Viewer({
     import("@google/model-viewer")
       .then(async ({ ModelViewerElement }) => {
         if (controller.signal.aborted) return;
-        const mobile = window.matchMedia("(any-pointer: coarse)").matches;
-        const source = modelSource(asset, mobile);
-        const variant = source === modelSource(asset, false) ? "desktop" : "mobile";
+        const source = modelSource(asset);
         const blob = await cachedModel(
-          asset.id + "/" + variant,
+          asset.id,
           new URL(source, document.baseURI).href,
           controller.signal,
           setDownloadPercent,

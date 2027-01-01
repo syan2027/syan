@@ -12,8 +12,7 @@ export type Asset = {
   building_type?: string;
   description: string;
   coordinates: [number, number];
-  model_uri: string;
-  mobile_model_uri?: string;
+  models: { lite: string; raw: string };
   thumbnail_uri?: string;
   gallery: string[];
 };
@@ -56,11 +55,13 @@ export async function loadCatalog(signal: AbortSignal) {
         !coords.every(Number.isFinite) ||
         Math.abs(coords[0]) > 180 ||
         Math.abs(coords[1]) > 90 ||
-        typeof asset.model_uri !== "string"
+        typeof asset.models?.lite !== "string" ||
+        typeof asset.models?.raw !== "string"
       ) {
         throw new Error("资产字段有误");
       }
-      modelKey(asset.model_uri);
+      modelKey(asset.models.lite);
+      modelKey(asset.models.raw);
       const gallery: string[] = [];
       if (Array.isArray(asset.gallery)) {
         for (const uri of asset.gallery) {
@@ -84,16 +85,8 @@ export async function loadCatalog(signal: AbortSignal) {
   return { assets, skipped: list.length - assets.length };
 }
 
-export function modelSource(asset: Asset, mobile: boolean) {
-  let uri = asset.model_uri;
-  if (mobile && asset.mobile_model_uri) {
-    try {
-      modelKey(asset.mobile_model_uri);
-      uri = asset.mobile_model_uri;
-    } catch {
-      // An invalid optional variant should not hide the primary model.
-    }
-  }
+export function modelSource(asset: Asset) {
+  const uri = asset.models.lite;
   // The local Vite preview shares the dev server's origin and OSS proxy.
   if (import.meta.env.DEV || window.location.origin === "http://127.0.0.1:5173") {
     return "/__models/" + modelKey(uri);

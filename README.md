@@ -41,9 +41,9 @@ npm run preview
 
 ## OSS 模型和照片
 
-默认源站为 `https://syan-model.oss-cn-beijing.aliyuncs.com/`。资产的 `model_uri` 和可选的 `gallery` 字符串数组均填写相对于 bucket 根目录的对象路径，例如 `dong_drum_tower_20261230.glb` 和 `dong_drum_tower_1.jpg`。建筑详情按数组顺序展示静态相册。点击照片可放大，左右滑动或按方向键可切换照片。旧版 `model_uri` 中的 `syan_model/` 前缀仍可解析。可用 `VITE_OSS_BASE` 指定其他访问前缀。
+默认源站为 `https://syan-model.oss-cn-beijing.aliyuncs.com/`。每个建筑档案在 `models.lite` 配置轻量 GLB，在 `models.raw` 记录原始 GLB。三维查看器在所有设备上使用 `models.lite`。模型路径相对于 bucket 根目录，例如 `dong_drum_tower_lite_20270101.glb`。可用 `VITE_OSS_BASE` 指定其他访问前缀。
 
-体量较大的模型可用 `mobile_model_uri` 配置移动版 GLB 的 OSS 路径。触屏设备优先加载移动版，缺省时使用 `model_uri`。相册网格从默认 OSS 源站加载长边 480 像素的预览图，点开照片可查看原图。
+可选的 `gallery` 字符串数组填写相对于 bucket 根目录的照片路径，例如 `dong_drum_tower_1.jpg`。相册按数组顺序展示照片，从默认 OSS 源站加载长边 480 像素的预览图。点开照片可查看原图，左右滑动或按方向键可切换照片。
 
 资产可用 `thumbnail_uri` 指定模型缩略图，值为相对于 OSS bucket 根目录的图片路径。建筑名录和模型入口共用这张图片，缺失或加载失败时显示通用图标。
 
@@ -51,10 +51,10 @@ npm run preview
 
 生产站点在打开三维查看器时先读取 IndexedDB 中的模型副本，缺少当前版本时才从模型 URL 加载。OSS bucket 对站点来源 `https://syan2027.github.io` 开放跨域 GET 和 HEAD。本地开发和构建预览均由 Vite 同源转发模型请求。发布新模型时，先上传 GLB，再更新本仓库的资产配置并发布站点。
 
-成功下载的完整 GLB 会以 Blob 保存到本站 IndexedDB。同一浏览器再次打开相同版本时直接读取本地副本。桌面与移动版按各自的模型 URL 区分，新版本下载完成后替换同一建筑对应的旧版本。首次下载或站点数据被清理后，模型请求仍可命中浏览器 HTTP 缓存。存储空间不足时，本次下载仍可展示。发布新版本时请更换文件名，并更新对应的 `model_uri` 或 `mobile_model_uri`。
+成功下载的完整轻量 GLB 会以 Blob 保存到本站 IndexedDB。每座建筑缓存一份，按模型 URL 判断版本。同一浏览器再次打开相同版本时直接读取本地副本，新版本下载完成后替换旧版本。首次下载或站点数据被清理后，模型请求仍可命中浏览器 HTTP 缓存。存储空间不足时，本次下载仍可展示。发布新版本时请更换文件名，并更新对应的 `models.lite` 或 `models.raw`。
 
 ## 高德配置
 
 已配置提供的 Web JS API Key，可通过 `VITE_AMAP_KEY` 覆盖。若部署域名启用了白名单或安全密钥校验，请在高德控制台配置对应域名，可用 `VITE_AMAP_SERVICE_HOST` 指定现有安全代理地址（含 `/_AMapService`）。本地联调也可通过未提交的 `.env.local` 配置 `VITE_AMAP_SECURITY_CODE`。所有 `VITE_` 配置都会进入客户端构建产物。
 
-首页主视觉为 AI 生成的侗寨暮色场景示意。建筑档案的预览图从实际 GLB 渲染，三维视图使用 OSS 资产原件。
+首页主视觉为 AI 生成的侗寨暮色场景示意。建筑档案的预览图从实际 GLB 渲染。

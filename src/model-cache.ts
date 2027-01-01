@@ -1,4 +1,3 @@
-// Each desktop/mobile slot keeps the most recently downloaded version of that model.
 type SavedModel = { url: string; blob: Blob };
 const storeName = "models";
 
@@ -22,9 +21,13 @@ async function readModel(db: IDBDatabase, slot: string): Promise<SavedModel | un
 function saveModel(db: IDBDatabase, slot: string, model: SavedModel): Promise<void> {
   return new Promise((resolve, reject) => {
     const tx = db.transaction(storeName, "readwrite");
+    const store = tx.objectStore(storeName);
     tx.oncomplete = () => resolve();
     tx.onabort = () => reject(tx.error);
-    tx.objectStore(storeName).put(model, slot);
+    // Reclaim the old device-specific entries once this asset has a lite copy.
+    store.delete(slot + "/desktop");
+    store.delete(slot + "/mobile");
+    store.put(model, slot);
   });
 }
 
@@ -58,6 +61,15 @@ async function loadModel(slot: string, url: string, signal: AbortSignal, progres
     const saved = db && await readModel(db, slot).catch(() => undefined);
     signal.throwIfAborted();
     if (saved?.url === url && saved.blob instanceof Blob) return saved.blob;
+
+    if (db && !saved) {
+      const legacy = await readModel(db, slot + "/mobile").catch(() => undefined);
+      signal.throwIfAborted();
+      if (legacy?.url === url && legacy.blob instanceof Blob) {
+        await saveModel(db, slot, legacy).catch(() => {});
+        return legacy.blob;
+      }
+    }
 
     const blob = await download(url, signal, progress);
     const header = new DataView(await blob.slice(0, 12).arrayBuffer());
