@@ -984,6 +984,17 @@ html:has(.viewer-dialog[open]) {
   height: 100%;
   --progress-bar-color: var(--accent);
 }
+.viewer-pan-target {
+  display: block;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border: 1px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 2px 1px #000c;
+  /* Let drags that start on the center marker reach the camera controls. */
+  pointer-events: none;
+}
 .viewer-foot {
   border-top: 1px solid var(--line);
   font-size: 13px;

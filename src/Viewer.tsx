@@ -100,18 +100,26 @@ export default function Viewer({
         </button>
       </div>
       <div className="viewer-stage">
-        {createElement("model-viewer", {
-          ref: model,
-          key: attempt,
-          alt: asset.name + "三维模型",
-          "camera-controls": true,
-          "touch-action": "none",
-          "interaction-prompt": "none",
-          "shadow-intensity": "0.7",
-          "camera-orbit": "25deg 75deg auto",
-          "min-camera-orbit": "auto 0deg 5%",
-          "max-camera-orbit": "auto 180deg 400%",
-        })}
+        {createElement(
+          "model-viewer",
+          {
+            ref: model,
+            key: attempt,
+            alt: asset.name + "三维模型",
+            "camera-controls": true,
+            "touch-action": "none",
+            "interaction-prompt": "none",
+            "shadow-intensity": "0.7",
+            "camera-orbit": "25deg 75deg auto",
+            "min-camera-orbit": "auto 0deg 5%",
+            "max-camera-orbit": "auto 180deg 400%",
+          },
+          <span
+            slot="pan-target"
+            className="viewer-pan-target"
+            aria-hidden="true"
+          />,
+        )}
         {(!loaded || error) && (
           <div className="viewer-status" role="status">
             {error ? (
@@ -130,7 +138,11 @@ export default function Viewer({
         )}
       </div>
       <div className="viewer-foot">
-        <span>拖动旋转 · 滚轮或双指缩放</span>
+        <span>
+          拖动旋转 · 滚轮或双指捏合缩放
+          <br />
+          右键拖动、按住 Shift 拖动或双指同向拖动可平移
+        </span>
         <div>
           <button
             disabled={!loaded}
