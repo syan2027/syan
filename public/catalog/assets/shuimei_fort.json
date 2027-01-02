@@ -1,0 +1,22 @@
+{
+  "id": "shuimei_fort",
+  "name": "水美土堡双兴堡",
+  "location": "福建 · 沙县",
+  "building_type": "防御性土堡",
+  "description": "双兴堡又称致美堂，位于福建省三明市沙县区凤岗街道水美村，与双吉堡、双元堡在山间盆地里呈“品”字形分布。沿田埂走近，先见一排灰瓦屋面，后排屋脊从前檐上一层层露出。堡内坐南朝北，从前堂穿过天井，两旁是厢房，再往里是正堂。后楼曾设张氏书塾，族中子弟在此读书。今天所见的堡墙是张氏族人在清咸丰年间增筑的，墙内侧设跑马道，与角楼相通。登上跑马道，向内可俯看厅堂院落，向外则望见堡前的田畴。2019年，双兴堡随水美土堡群列入第八批全国重点文物保护单位。",
+  "coordinates": [117.725593, 26.341904],
+  "models": {
+    "lite": "shuimei_fort_lite_20270102.glb",
+    "raw": "shuimei_fort_20270102.glb"
+  },
+  "thumbnail_uri": "shuimei_fort_thumbnail_20270102.webp",
+  "gallery": [
+    "shuimei_fort_1.jpg",
+    "shuimei_fort_2.jpg",
+    "shuimei_fort_3.jpg",
+    "shuimei_fort_4.jpg",
+    "shuimei_fort_5.jpg",
+    "shuimei_fort_6.jpg",
+    "shuimei_fort_7.jpg"
+  ]
+}

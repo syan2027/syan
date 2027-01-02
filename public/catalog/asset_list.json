@@ -10,5 +10,9 @@
   {
     "id": "tianning_pagoda",
     "path": "assets/tianning_pagoda.json"
+  },
+  {
+    "id": "shuimei_fort",
+    "path": "assets/shuimei_fort.json"
   }
 ]
